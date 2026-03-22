@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chat</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Join Screen -->
+  <div id="join-screen">
+    <div class="join-card">
+      <div class="logo">💬</div>
+      <h1>Private Chat</h1>
+      <p>Only 2 people can join at a time.</p>
+      <form id="join-form">
+        <input
+          id="username-input"
+          type="text"
+          placeholder="Enter your name"
+          maxlength="20"
+          autocomplete="off"
+          required
+        />
+        <button type="submit">Join Chat</button>
+      </form>
+      <div id="join-error" class="error hidden"></div>
+    </div>
+  </div>
+
+  <!-- Chat Screen -->
+  <div id="chat-screen" class="hidden">
+    <header>
+      <div class="header-left">
+        <span class="logo-sm">💬</span>
+        <span id="header-title">Private Chat</span>
+      </div>
+      <div id="status-bar">
+        <span id="online-badge" class="badge"></span>
+      </div>
+    </header>
+
+    <div id="messages"></div>
+
+    <div id="typing-indicator" class="hidden">
+      <span id="typing-text"></span>
+    </div>
+
+    <form id="message-form">
+      <input
+        id="message-input"
+        type="text"
+        placeholder="Type a message..."
+        maxlength="1000"
+        autocomplete="off"
+      />
+      <button type="submit" id="send-btn">Send</button>
+    </form>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

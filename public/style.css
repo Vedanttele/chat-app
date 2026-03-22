@@ -1,0 +1,224 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #0f0f13;
+  --surface: #1a1a24;
+  --surface2: #22222f;
+  --accent: #7c6af7;
+  --accent-dark: #5b4dd4;
+  --text: #e8e8f0;
+  --text-muted: #7878a0;
+  --success: #4ade80;
+  --danger: #f87171;
+  --radius: 12px;
+  --font: 'Segoe UI', system-ui, sans-serif;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.hidden { display: none !important; }
+
+/* ── Join Screen ── */
+#join-screen {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.join-card {
+  background: var(--surface);
+  border: 1px solid #2e2e42;
+  border-radius: var(--radius);
+  padding: 2.5rem 2rem;
+  width: 100%;
+  max-width: 380px;
+  text-align: center;
+}
+
+.logo { font-size: 2.5rem; margin-bottom: .75rem; }
+.join-card h1 { font-size: 1.5rem; margin-bottom: .4rem; }
+.join-card p  { color: var(--text-muted); font-size: .9rem; margin-bottom: 1.5rem; }
+
+#join-form {
+  display: flex;
+  flex-direction: column;
+  gap: .75rem;
+}
+
+input[type="text"] {
+  background: var(--surface2);
+  border: 1px solid #2e2e42;
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 1rem;
+  padding: .75rem 1rem;
+  outline: none;
+  transition: border-color .2s;
+  width: 100%;
+}
+
+input[type="text"]:focus {
+  border-color: var(--accent);
+}
+
+button[type="submit"] {
+  background: var(--accent);
+  border: none;
+  border-radius: 8px;
+  color: #fff;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 600;
+  padding: .75rem;
+  transition: background .2s;
+}
+
+button[type="submit"]:hover { background: var(--accent-dark); }
+
+.error {
+  color: var(--danger);
+  font-size: .85rem;
+  margin-top: .5rem;
+}
+
+/* ── Chat Screen ── */
+#chat-screen {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+header {
+  background: var(--surface);
+  border-bottom: 1px solid #2e2e42;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: .85rem 1.25rem;
+  flex-shrink: 0;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.logo-sm { font-size: 1.2rem; }
+
+#status-bar { font-size: .8rem; }
+
+.badge {
+  background: var(--surface2);
+  border-radius: 20px;
+  color: var(--text-muted);
+  padding: .25rem .65rem;
+  display: inline-block;
+}
+
+/* ── Messages ── */
+#messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+  scroll-behavior: smooth;
+}
+
+.msg {
+  display: flex;
+  flex-direction: column;
+  max-width: 70%;
+}
+
+.msg.mine  { align-self: flex-end; align-items: flex-end; }
+.msg.theirs { align-self: flex-start; align-items: flex-start; }
+
+.msg-meta {
+  font-size: .72rem;
+  color: var(--text-muted);
+  margin-bottom: .2rem;
+  display: flex;
+  gap: .4rem;
+}
+
+.msg-bubble {
+  border-radius: 16px;
+  padding: .55rem .9rem;
+  font-size: .95rem;
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+.msg.mine  .msg-bubble { background: var(--accent); color: #fff; border-bottom-right-radius: 4px; }
+.msg.theirs .msg-bubble { background: var(--surface2); border-bottom-left-radius: 4px; }
+
+.msg-system {
+  align-self: center;
+  color: var(--text-muted);
+  font-size: .8rem;
+  padding: .25rem .75rem;
+  background: var(--surface2);
+  border-radius: 20px;
+}
+
+/* ── Typing indicator ── */
+#typing-indicator {
+  padding: .3rem 1.25rem;
+  font-size: .8rem;
+  color: var(--text-muted);
+  min-height: 1.5rem;
+  flex-shrink: 0;
+}
+
+/* ── Message form ── */
+#message-form {
+  background: var(--surface);
+  border-top: 1px solid #2e2e42;
+  display: flex;
+  gap: .6rem;
+  padding: .75rem 1rem;
+  flex-shrink: 0;
+}
+
+#message-input {
+  flex: 1;
+}
+
+#send-btn {
+  background: var(--accent);
+  border: none;
+  border-radius: 8px;
+  color: #fff;
+  cursor: pointer;
+  font-size: .9rem;
+  font-weight: 600;
+  padding: .65rem 1.1rem;
+  transition: background .2s;
+  flex-shrink: 0;
+}
+
+#send-btn:hover { background: var(--accent-dark); }
+
+/* ── Scrollbar ── */
+#messages::-webkit-scrollbar { width: 5px; }
+#messages::-webkit-scrollbar-track { background: transparent; }
+#messages::-webkit-scrollbar-thumb { background: #2e2e42; border-radius: 4px; }
