@@ -12,6 +12,7 @@ app.use(express.static(path.join(__dirname, 'public')));
 const users = {}; // socketId -> username
 const messages = []; // in-memory message history (last 100)
 const MAX_USERS = 2;
+const ROOM_PASSWORD = process.env.ROOM_PASSWORD || 'changeme';
 
 io.on('connection', (socket) => {
   // Check if room is full
@@ -21,7 +22,12 @@ io.on('connection', (socket) => {
     return;
   }
 
-  socket.on('join', (username) => {
+  socket.on('join', ({ username, password }) => {
+    if (password !== ROOM_PASSWORD) {
+      socket.emit('wrong-password');
+      return;
+    }
+
     const trimmed = username.trim().slice(0, 20);
     if (!trimmed) return;
 

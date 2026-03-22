@@ -8,8 +8,9 @@ let isTyping = false;
 const joinScreen    = document.getElementById('join-screen');
 const chatScreen    = document.getElementById('chat-screen');
 const joinForm      = document.getElementById('join-form');
-const usernameInput = document.getElementById('username-input');
-const joinError     = document.getElementById('join-error');
+const usernameInput  = document.getElementById('username-input');
+const passwordInput  = document.getElementById('password-input');
+const joinError      = document.getElementById('join-error');
 const messagesEl    = document.getElementById('messages');
 const messageForm   = document.getElementById('message-form');
 const messageInput  = document.getElementById('message-input');
@@ -21,9 +22,17 @@ const typingText    = document.getElementById('typing-text');
 joinForm.addEventListener('submit', (e) => {
   e.preventDefault();
   const name = usernameInput.value.trim();
-  if (!name) return;
+  const password = passwordInput.value;
+  if (!name || !password) return;
   myUsername = name;
-  socket.emit('join', name);
+  socket.emit('join', { username: name, password });
+});
+
+socket.on('wrong-password', () => {
+  joinError.textContent = 'Incorrect password.';
+  joinError.classList.remove('hidden');
+  passwordInput.value = '';
+  passwordInput.focus();
 });
 
 socket.on('room-full', () => {
